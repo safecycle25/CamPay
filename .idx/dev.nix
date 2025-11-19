@@ -4,7 +4,7 @@
   # Which nixpkgs channel to use.
   channel = "stable-24.05"; # or "unstable"
   # Use https://search.nixos.org/packages to find packages
-  packages = [ pkgs.python3 ];
+  packages = [ pkgs.python3 pkgs.redis pkgs.poetry ];
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [ "ms-python.python" "rangav.vscode-thunder-client" ];
@@ -12,12 +12,15 @@
       # Runs when a workspace is first created with this `dev.nix` file
       onCreate = {
         install =
-          "python -m venv .venv && curl -sSL https://install.python-poetry.org | python -";
+          "python -m venv .venv && . .venv/bin/activate && poetry install";
         # Open editors for the following files by default, if they exist:
         default.openFiles = [ "README.md" "src/index.html" "main.py" ];
       };
       # Runs when a workspace is (re)started
-      onStart = { run-server = "./devserver.sh"; };
+      onStart = {
+        start-redis = "redis-server --daemonize yes";
+        run-server = "export PORT=${PORT:-5000} && ./devserver.sh";
+      };
     };
   };
 }

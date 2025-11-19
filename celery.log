@@ -1,0 +1,29 @@
+Server acting as issuer: did:key:z6MknkXzaLAGJCoEzn8y97eY2AkM7LCT8vBdRpcV2mCZtqpc
+ 
+ -------------- celery@firebase-paycaminoza-chain-1761256172045 v5.5.3 (immunity)
+--- ***** ----- 
+-- ******* ---- Linux-6.6.111+-x86_64-with-glibc2.39 2025-11-05 09:38:46
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         app.celery_app:0x793c00489f90
+- ** ---------- .> transport:   redis://127.0.0.1:6379/0
+- ** ---------- .> results:     redis://127.0.0.1:6379/0
+- *** --- * --- .> concurrency: 2 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . app.recommendations.fetch_recommendations_task
+  . app.security.analyze_transaction_task
+
+[2025-11-05 09:38:47,102: INFO/MainProcess] Connected to redis://127.0.0.1:6379/0
+[2025-11-05 09:38:47,116: INFO/MainProcess] mingle: searching for neighbors
+[2025-11-05 09:38:48,140: INFO/MainProcess] mingle: all alone
+[2025-11-05 09:38:48,179: INFO/MainProcess] celery@firebase-paycaminoza-chain-1761256172045 ready.
+
+worker: Warm shutdown (MainProcess)
+
+worker: Warm shutdown (MainProcess)
