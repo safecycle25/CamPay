@@ -39,15 +39,33 @@ PayCaminoza Chain is a decentralized, AI-powered payment and identity verificati
 
 ## API Endpoints
 
-*   `GET /`: Redirects to Google login for authentication.
-*   `POST /add-data`: Adds encrypted data to the blockchain. Requires a JSON body with `id` and `amount` fields.
-*   `POST /receive-block`: Receives a new block from a peer.
-*   `POST /register-node`: Registers a new peer with the network.
-*   `GET /get-chain`: Returns the entire blockchain.
-*   `POST /stake`: Stakes an amount for a validator.
+The API is organized into several blueprints for clarity.
+
+### Main
+*   `GET /`: The main landing page for the application.
+*   `GET /health`: A simple health check endpoint that returns `{\"status\": \"ok\"}`.
+
+### Authentication (`/auth`)
+*   `GET /auth/login`: Initiates the login process (redirects to Google OAuth).
+*   `POST /auth/signup`: Creates a new user. Expects `username`, `email`, and `password`. On success, it also generates a `did:key` and a "Verified Human" Verifiable Credential for the user.
+*   `GET /auth/logout`: Logs the current user out.
+
+### Payments (`/payments`)
+*   `GET, POST /payments/deposit`:
+    *   `GET`: Displays a form to deposit funds.
+    *   `POST`: Initiates a deposit via PayFast. Expects an `amount`.
+*   `GET, POST /payments/withdraw`:
+    *   `GET`: Displays a form to withdraw funds to a South African bank account.
+    *   `POST`: Initiates a withdrawal (payout) via PayFast. Expects `amount`, `bank_name`, `account_number`, and `account_type`.
+*   `POST /payments/payfast/webhook`: Webhook endpoint for receiving notifications from PayFast to confirm transaction status.
+
+### User (`/user`)
+*   `GET /user/profile/vc`: Returns the logged-in user's Verifiable Credential as a JSON object.
+*   `GET /user/vc/qr`: Displays a QR code representation of the user's Verifiable Credential, scannable by any compliant wallet app.
+
+### AI & Security (`/security`, `/identity`)
 *   `POST /identity/verify-identity`: Verifies a digital identity and issues a verifiable credential.
-*   `POST /identity/verify-national-id`: Simulates a call to a national identity system.
-*   `POST /security/analyze`: Analyzes a transaction for fraud in the background.
+*   `POST /security/analyze`: (Internal) Analyzes a transaction for fraud in the background.
 *   `GET /security/analyze/status/<task_id>`: Returns the status of a fraud analysis task.
 
 ## Architecture
