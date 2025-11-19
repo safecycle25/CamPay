@@ -1,26 +1,26 @@
 # Use an official Python runtime as a parent image
-FROM python:3.11-slim
+FROM python:3.9-slim
 
 # Set the working directory in the container
 WORKDIR /app
 
-# Copy the requirements file into the container at /app
+# Copy the dependencies file to the working directory
 COPY requirements.txt .
 
 # Install any needed packages specified in requirements.txt
+# Using --no-cache-dir makes the image smaller
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the application's code into the container at /app
+# Copy the rest of the application's code to the working directory
 COPY . .
 
-# Train the model
-RUN python train_model.py
-
-# Make port 80 available to the world outside this container
-EXPOSE 80
+# Make port 8000 available to the world outside this container
+EXPOSE 8000
 
 # Define environment variable
-ENV NAME World
+ENV FLASK_APP app
+ENV FLASK_RUN_HOST 0.0.0.0
+ENV FLASK_RUN_PORT 8000
 
-# Run app.py when the container launches
-CMD ["gunicorn", "-b", ":80", "src.main:app"]
+# Run the application using Gunicorn, a production-ready WSGI server
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:create_app()"]
